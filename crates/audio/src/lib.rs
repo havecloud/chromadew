@@ -1,11 +1,11 @@
 pub mod analysis;
-pub mod chroma;
-pub mod chroma;
 pub mod automation;
 mod biquad;
 pub mod builtin_drums;
 pub mod builtin_loops;
 pub mod builtin_shapes;
+pub mod chroma;
+pub mod chroma;
 mod comb;
 pub mod de_esser;
 pub mod denoise;
@@ -3389,8 +3389,4 @@ mod tests {
             assert_ne!(run(Some(&silence)), plain, "{id}");
         }
     }
-}            chroma::CHROMA => {
-                let state = chroma::ChromaState::new(&chroma::DEFAULTS, sample_rate);
-                (chroma::DEFAULTS.to_vec(), Processor::Chroma(Box::new(state)))
-            }
-
+}
