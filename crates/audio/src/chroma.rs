@@ -1,4 +1,5 @@
 pub const CHROMA: u16 = 1009;
+pub const PARAMS: usize = 4;
 
 pub const DEFAULTS: [f32; 4] = [
     0.0, // Key: C

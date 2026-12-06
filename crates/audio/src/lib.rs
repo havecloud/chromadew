@@ -111,7 +111,7 @@ pub fn effect_info(id: u16) -> Option<EffectInfo> {
         modulator::MODULATOR => ("Modulator", modulator::PARAMS),
         de_esser::DE_ESSER => ("De-esser", de_esser::PARAMS),
         denoise::DENOISE => ("Denoise", denoise::PARAMS),
-        chroma::CHROMA => ("Chroma", chroma::DEFAULTS),
+        chroma::CHROMA => ("Chroma", chroma::PARAMS),
         half_time::HALF_TIME => ("Half Time", half_time::PARAMS),
         _ => return None,
     };
@@ -549,6 +549,13 @@ impl AudioEffect {
                     Processor::Denoise(Box::new(state)),
                 )
             }
+            chroma::CHROMA => {
+                let state = chroma::ChromaState::new(&chroma::DEFAULTS, sample_rate);
+                (
+                    chroma::DEFAULTS.to_vec(),
+                    Processor::Chroma(Box::new(state)),
+                )
+            }
             half_time::HALF_TIME => {
                 let state = half_time::HalfTimeState::new(&half_time::DEFAULTS, sample_rate);
                 (
@@ -659,7 +666,6 @@ impl AudioEffect {
         }
         match &mut self.processor {
             Processor::TapeStop(state) => state.prepare(tempo_bpm),
-            Processor::Chroma(state) => state.set_params(params),
             Processor::HalfTime(state) => state.prepare(tempo_bpm),
             _ => {}
         }
@@ -1069,6 +1075,7 @@ impl Processor {
             Self::Modulator(state) => state.refresh(params, sample_rate),
             Self::DeEsser(state) => state.refresh(params, sample_rate),
             Self::Denoise(state) => state.refresh(params, sample_rate),
+            Self::Chroma(state) => state.set_params(params),
             Self::HalfTime(state) => state.refresh(params, sample_rate),
             Self::Monitor => {}
         }
@@ -1149,6 +1156,7 @@ impl Processor {
             Self::Modulator(state) => state.process_frame(l, r, (l, r)),
             Self::DeEsser(state) => state.process_frame(l, r),
             Self::Denoise(state) => state.process_frame(l, r),
+            Self::Chroma(state) => { let x = state.process_frame((l + r) * 0.5); (x, x) },
             Self::HalfTime(state) => state.process_frame(l, r),
             Self::Monitor => (l, r),
         }
@@ -1210,6 +1218,7 @@ impl Processor {
             Self::Modulator(state) => state.reset(),
             Self::DeEsser(state) => state.reset(),
             Self::Denoise(state) => state.reset(),
+            Self::Chroma(state) => state.reset(),
             Self::HalfTime(state) => state.reset(),
             Self::Monitor => {}
         }
