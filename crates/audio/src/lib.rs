@@ -1156,7 +1156,10 @@ impl Processor {
             Self::Modulator(state) => state.process_frame(l, r, (l, r)),
             Self::DeEsser(state) => state.process_frame(l, r),
             Self::Denoise(state) => state.process_frame(l, r),
-            Self::Chroma(state) => { let x = state.process_frame((l + r) * 0.5); (x, x) },
+            Self::Chroma(state) => {
+                let x = state.process_frame((l + r) * 0.5);
+                (x, x)
+            }
             Self::HalfTime(state) => state.process_frame(l, r),
             Self::Monitor => (l, r),
         }
