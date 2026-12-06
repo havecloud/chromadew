@@ -15,6 +15,7 @@ mod arpeggiator;
 mod autoduck;
 mod autoduck_legacy;
 mod chorus;
+mod chroma;
 mod comb_filter;
 mod compressor;
 mod distortion;
