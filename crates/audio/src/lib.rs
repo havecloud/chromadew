@@ -5,7 +5,6 @@ pub mod builtin_drums;
 pub mod builtin_loops;
 pub mod builtin_shapes;
 pub mod chroma;
-pub mod chroma;
 mod comb;
 pub mod de_esser;
 pub mod denoise;
