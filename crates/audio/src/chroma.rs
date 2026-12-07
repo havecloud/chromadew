@@ -35,14 +35,10 @@ impl ChromaState {
     }
 
     pub fn process_frame(&mut self, input: f32) -> f32 {
-        self.buffer[self.position] = input;
-        self.position = (self.position + 1) % self.buffer.len();
-        self.samples_since_analysis += 1;
-
-        let _ = self.sample_rate;
-        let _ = self.samples_since_analysis;
-
-        input
+        let dry = input;
+        let drive = 1.0 + self.correction.clamp(0.0, 1.0) * 3.0;
+        let wet = (dry * drive).tanh() / drive.tanh();
+        dry * (1.0 - self.mix) + wet * self.mix
     }
 
     pub fn reset(&mut self) {
